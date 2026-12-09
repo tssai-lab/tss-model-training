@@ -6,10 +6,17 @@ external_workflow="${root_dir}/.github/workflows/deploy.yml"
 runtime_workflow="${root_dir}/.github/workflows/frontend-runtime-image.yml"
 promoter="${root_dir}/scripts/promote-internal-frontend-lock.sh"
 
-trigger_block=$(awk '/^on:/{capture=1} /^jobs:/{capture=0} capture' "$external_workflow")
-grep -F 'frontend-dev' <<<"$trigger_block" >/dev/null
-grep -F 'frontend-main' <<<"$trigger_block" >/dev/null
-! grep -F 'frontend-gpu' <<<"$trigger_block" >/dev/null
+push_branches() {
+  awk '
+    /^  push:/ { push = 1; next }
+    /^  [^ ]/ { push = 0 }
+    push && /^    branches:/ { branches = 1; next }
+    /^    [^ ]/ { branches = 0 }
+    push && branches && /^      - / { print $2 }
+  ' "$1"
+}
+[[ "$(push_branches "$external_workflow")" == frontend-dev ]]
+[[ "$(push_branches "$runtime_workflow")" == frontend-gpu ]]
 grep -F 'refs/heads/frontend-dev' "$external_workflow" >/dev/null
 grep -F 'refs/heads/frontend-gpu' "$external_workflow" >/dev/null
 grep -F 'needs.build-and-deploy.result == '\''success'\''' "$external_workflow" >/dev/null
@@ -20,10 +27,6 @@ grep -F 'source_sha: ${{ needs.sync-tested-frontend-to-gpu.outputs.merged_sha }}
 grep -F 'deploy_internal: true' "$external_workflow" >/dev/null
 ! grep -F -- '--force' "$external_workflow" >/dev/null
 
-runtime_push_block=$(awk '/^  push:/{capture=1} /^  workflow_call:/{capture=0} capture' \
-  "$runtime_workflow")
-grep -F -- '- frontend-gpu' <<<"$runtime_push_block" >/dev/null
-! grep -F -- '- frontend-dev' <<<"$runtime_push_block" >/dev/null
 grep -F '"$GITHUB_REF" == refs/heads/frontend-gpu' "$runtime_workflow" >/dev/null
 grep -F "needs.resolve-source.outputs.deploy_internal == 'true'" \
   "$runtime_workflow" >/dev/null
