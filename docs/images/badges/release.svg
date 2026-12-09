@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="24" viewBox="0 0 158 24" role="img" aria-labelledby="title">
+  <title id="title">正式交付版 v2026.09.14</title>
+  <clipPath id="badge"><rect width="158" height="24" rx="4"/></clipPath>
+  <g clip-path="url(#badge)">
+    <rect width="158" height="24" fill="#333d49"/>
+    <rect x="70" width="88" height="24" fill="#7252a0"/>
+  </g>
+  <g transform="translate(7 4.5)" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 2h5.9l5.5 5.5a1.1 1.1 0 0 1 0 1.5L9 13.4a1.1 1.1 0 0 1-1.5 0L2 7.9z"/><circle cx="5.1" cy="5.1" r=".8"/>
+  </g>
+  <g fill="#fff" font-family="system-ui, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">
+    <text x="26" y="16.4">交付版</text>
+    <text x="114" y="16.4" text-anchor="middle">v2026.09.14</text>
+  </g>
+</svg>
