@@ -1,12 +1,10 @@
 name: 前端自动化部署
 
-# 只有推送到这两个分支才会部署到 Main
-# feat 分支 永远不会触发！！！
+# 主服务器的前端发布从 frontend-dev 触发。
 on:
   push:
     branches:
       - frontend-dev
-      - frontend-main
     paths-ignore:
       - ".github/workflows/**"
       - "scripts/promote-internal-frontend-lock.sh"
